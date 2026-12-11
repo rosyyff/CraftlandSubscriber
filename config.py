@@ -17,7 +17,7 @@ REQUEST_DELAY_SEC: float = 0.6
 
 # Har 10 accounts ke baad safe cooldown gap (seconds)
 BATCH_SIZE: int = 10
-BATCH_GAP_SEC: float = 12.0
+BATCH_GAP_SEC: float = 62.0
 
 _SC_MAP = {
     "a": "ᴀ", "b": "ʙ", "c": "ᴄ", "d": "ᴅ", "e": "ᴇ", "f": "ꜰ", "g": "ɢ",
