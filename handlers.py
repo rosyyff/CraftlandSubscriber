@@ -51,9 +51,7 @@ class SetupStates(StatesGroup):
     waiting_for_ref = State()
     waiting_for_count = State()
     waiting_for_maps = State()
-
-
-def _is_admin(user_id: int | None) -> bool:
+    def _is_admin(user_id: int | None) -> bool:
     return user_id == ADMIN_USER_ID
 
 
@@ -284,9 +282,9 @@ async def cmd_setgap(message: types.Message):
     await message.answer(
         f"✅ {sc('updated')} `{key}` -> `{raw_val}`",
         parse_mode="Markdown",
-    )
+)
     @dp.message(Command("run"))
-    async def cmd_run(message: types.Message, state: FSMContext, bot: Bot):
+async def cmd_run(message: types.Message, state: FSMContext, bot: Bot):
     uid = message.from_user.id if message.from_user else 0
     ok, ch = await _check_force_join(bot, uid)
     if not ok and ch:
@@ -609,9 +607,7 @@ async def got_count(message: types.Message, state: FSMContext, bot: Bot):
 
     await state.update_data(active_job_id=job_id)
     await state.set_state(SetupStates.waiting_for_maps)
-
-
-@dp.message(SetupStates.waiting_for_maps)
+    @dp.message(SetupStates.waiting_for_maps)
 async def got_maps(message: types.Message, state: FSMContext):
     raw_items = [m.strip() for m in (message.text or "").split(",") if m.strip()]
     if not raw_items or not all(is_valid_map_code(m) for m in raw_items):
@@ -769,4 +765,3 @@ async def cb_stop(callback: types.CallbackQuery):
         await callback.message.edit_reply_markup(reply_markup=None)
     except Exception:
         pass
-        
