@@ -286,7 +286,7 @@ async def cmd_setgap(message: types.Message):
         parse_mode="Markdown",
     )
     @dp.message(Command("run"))
-async def cmd_run(message: types.Message, state: FSMContext, bot: Bot):
+    async def cmd_run(message: types.Message, state: FSMContext, bot: Bot):
     uid = message.from_user.id if message.from_user else 0
     ok, ch = await _check_force_join(bot, uid)
     if not ok and ch:
